@@ -1,0 +1,381 @@
+"use client";
+
+import { useState } from 'react';
+
+const BRAND = {
+  blue: '#4A9BB5', green: '#7DC242', orange: '#F5A623',
+  dark: '#1a2e38', light: '#f0f8fb', gray: '#6b7c85', border: '#d0e8f0',
+};
+
+const LEADS = [
+  { id: '1', name: 'BJ Frazier', phone: '+17064420448', email: 'bjfrazier144@gmail.com', stage: 'new', created: '2026-06-09', dogs: '1 dog', frequency: 'Weekly' },
+  { id: '2', name: 'Adrian Hawkins', phone: '+18138501425', email: 'adhawk845@gmail.com', stage: 'new', created: '2026-06-08', dogs: '1 dog', frequency: 'Weekly' },
+  { id: '3', name: 'Barbara Jean Fernandez', phone: '+14077584720', email: 'bfernandez27@yahoo.com', stage: 'new', created: '2026-06-07', dogs: '1 dog', frequency: 'Bi-weekly' },
+  { id: '4', name: 'Stephen Cox', phone: '7272516572', email: 'dscox84@gmail.com', stage: 'new', created: '2026-06-07', dogs: '2 dogs', frequency: 'Bi-weekly' },
+  { id: '5', name: 'Melissa Price', phone: '+17276036497', email: 'mlibra70@hotmail.com', stage: 'new', created: '2026-06-05', dogs: '2 dogs', frequency: 'Weekly' },
+  { id: '6', name: 'Bonnie Pfister', phone: '+17202563122', email: 'dalepfister@yahoo.com', stage: 'new', created: '2026-06-04', dogs: '3+ dogs', frequency: 'Weekly' },
+  { id: '7', name: 'Jason Strickland', phone: '+15109439049', email: 'johnj9644@icloud.com', stage: 'new', created: '2026-06-04', dogs: '2 dogs', frequency: 'Weekly' },
+  { id: '8', name: 'Maeve Murphy Purpura', phone: '+18133952066', email: 'maeve.purpura@gmail.com', stage: 'new', created: '2026-06-03', dogs: '1 dog', frequency: 'Bi-weekly' },
+  { id: '9', name: 'Clay Saunders', phone: '+17272045360', email: 'fsudetective@yahoo.com', stage: 'new', created: '2026-06-03', dogs: '2 dogs', frequency: 'Weekly' },
+  { id: '10', name: 'Jessica Lufriu', phone: '6562041035', email: '', stage: 'new', created: '2026-06-02', dogs: '3+ dogs', frequency: 'Bi-weekly' },
+  { id: '11', name: 'Deborah Harvey', phone: '+17274185300', email: 'debharvey.fl@aol.com', stage: 'new', created: '2026-06-01', dogs: '1 dog', frequency: 'Bi-weekly' },
+  { id: '12', name: 'Austin Sikora', phone: '+18636982271', email: 'austinsikora13@gmail.com', stage: 'new', created: '2026-06-01', dogs: '3+ dogs', frequency: 'Weekly' },
+  { id: '13', name: 'Elizabeth Engelhardt', phone: '+16318961032', email: 'ejerome2015@gmail.com', stage: 'new', created: '2026-06-01', dogs: '1 dog', frequency: 'Bi-weekly' },
+  { id: '14', name: 'Steve Lipthay', phone: '+19548819595', email: 'steve9595@hotmail.com', stage: 'new', created: '2026-05-30', dogs: '1 dog', frequency: 'Weekly' },
+  { id: '15', name: 'Marguerite Wotoczek', phone: '+18135034953', email: 'mobadia@verizon.net', stage: 'new', created: '2026-05-29', dogs: '1 dog', frequency: 'Bi-weekly' },
+  { id: '16', name: 'Amy Cornish', phone: '+18635822916', email: 'amymeaton@gmail.com', stage: 'new', created: '2026-05-29', dogs: '2 dogs', frequency: 'Weekly' },
+  { id: '17', name: 'Terri Schmidt', phone: '+12292884601', email: 'terrischmidt83@gmail.com', stage: 'new', created: '2026-04-29', dogs: '3+ dogs', frequency: 'Bi-weekly' },
+  { id: '18', name: 'Dee Mendez Sanchez', phone: '+18636606944', email: 'mendezsanchezdamaris@gmail.com', stage: 'new', created: '2026-04-29', dogs: '3+ dogs', frequency: 'Weekly' },
+  { id: '19', name: 'Gavin Anderson', phone: '+16035081068', email: 'gavin.anderson1419@gmail.com', stage: 'new', created: '2026-04-28', dogs: '3+ dogs', frequency: 'Bi-weekly' },
+  { id: '20', name: 'Judy Glaude', phone: '+14013472649', email: 'juglaude1@yahoo.com', stage: 'new', created: '2026-04-20', dogs: '3+ dogs', frequency: 'Bi-weekly' },
+  { id: '21', name: 'Janet Barry', phone: '+17278100763', email: 'janetsbarry@icloud.com', stage: 'new', created: '2026-04-17', dogs: '2 dogs', frequency: 'Weekly' },
+  { id: '22', name: 'Catherine Vasquez', phone: '+18134935268', email: 'catherinevasquez1969@yahoo.com', stage: 'new', created: '2026-04-17', dogs: '2 dogs', frequency: 'Bi-weekly' },
+  { id: '23', name: 'Jorge Lastra', phone: '+18139433906', email: '63jflr@gmail.com', stage: 'new', created: '2026-04-16', dogs: '1 dog', frequency: 'Twice a week' },
+  { id: '24', name: 'Maikel Moises Marante', phone: '+18137685131', email: '', stage: 'new', created: '2026-04-08', dogs: '2 dogs', frequency: 'Weekly' },
+  { id: '25', name: 'Carmine DiGrazia', phone: '+18138174553', email: 'cdigrazia9@gmail.com', stage: 'client', created: '2026-05-28', dogs: '3+ dogs', frequency: 'Weekly' },
+  { id: '26', name: 'Jackie Marce', phone: '+14438089260', email: 'jackiemarce2018@gmail.com', stage: 'client', created: '2026-05-28', dogs: '', frequency: '' },
+  { id: '27', name: 'Kim Crognale', phone: '+18133409421', email: 'kcrognale1@gmail.com', stage: 'client', created: '2026-05-14', dogs: '', frequency: '' },
+];
+
+const STAGES = [
+  { key: 'new', label: 'Nuevo', color: BRAND.blue },
+  { key: 'contacted', label: 'Contactado', color: BRAND.orange },
+  { key: 'interested', label: 'Interesado', color: '#9b59b6' },
+  { key: 'scheduled', label: 'Cita agendada', color: BRAND.green },
+  { key: 'client', label: 'Cliente', color: '#27ae60' },
+  { key: 'lost', label: 'Perdido', color: '#95a5a6' },
+];
+
+function daysSince(dateStr) {
+  return Math.floor((new Date() - new Date(dateStr)) / 86400000);
+}
+
+async function callClaude(apiKey, system, user) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system,
+      messages: [{ role: 'user', content: user }],
+    }),
+  });
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.message);
+  return data.content?.find(b => b.type === 'text')?.text || '';
+}
+
+export default function App() {
+  const [apiKey, setApiKey] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('cps_apikey') || '';
+    }
+    return '';
+  });
+  const [showKeyInput, setShowKeyInput] = useState(!apiKey);
+  const [selectedLead, setSelectedLead] = useState(null);
+  const [result, setResult] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [search, setSearch] = useState('');
+
+  const handleSaveKey = () => {
+    if (apiKey.startsWith('sk-')) {
+      localStorage.setItem('cps_apikey', apiKey);
+      setShowKeyInput(false);
+    }
+  };
+
+  const generateMessage = async (lead) => {
+    if (!apiKey) {
+      setShowKeyInput(true);
+      return;
+    }
+    setLoading(true);
+    setResult('');
+    const days = daysSince(lead.created);
+    try {
+      const msg = await callClaude(
+        apiKey,
+        'Eres el asistente de Mario de Clean Paws Squad (poop scooping, Tampa FL). Genera SMS amigables, concisos, en inglés. Gancho: primera limpieza gratis. Precio mensual. Máximo 3-4 oraciones, 1-2 emojis 🐾.',
+        `Genera un SMS de seguimiento:\nLead: ${lead.name}\nTeléfono: ${lead.phone}\nDías sin convertir: ${days}\nPerros: ${lead.dogs}\nFrecuencia deseada: ${lead.frequency}\n\nSolo el mensaje, sin explicaciones.`
+      );
+      setResult(msg);
+    } catch (e) {
+      setResult('Error: ' + (e instanceof Error ? e.message : 'Error desconocido'));
+    }
+    setLoading(false);
+  };
+
+  const generatePlan = async (lead) => {
+    if (!apiKey) {
+      setShowKeyInput(true);
+      return;
+    }
+    setLoading(true);
+    setResult('');
+    const days = daysSince(lead.created);
+    try {
+      const plan = await callClaude(
+        apiKey,
+        'Eres el asistente de Clean Paws Squad. Crea planes de seguimiento concisos. Formato exacto por línea: INTENTO 1 | [cuándo] | [SMS o Facebook DM] | [mensaje]',
+        `Plan para: ${lead.name} (${days} días sin responder, ${lead.dogs}, prefiere ${lead.frequency})\n\nGenera 3 intentos exactos.`
+      );
+      setResult(plan);
+    } catch (e) {
+      setResult('Error: ' + (e instanceof Error ? e.message : 'Error desconocido'));
+    }
+    setLoading(false);
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(result);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  if (showKeyInput) {
+    return (
+      <div style={{ background: BRAND.dark, color: 'white', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <div style={{ background: 'white', color: BRAND.dark, padding: '30px', borderRadius: '12px', maxWidth: '400px', width: '100%' }}>
+          <h2 style={{ marginTop: 0, fontSize: '20px', fontWeight: 600 }}>🔑 API Key</h2>
+          <p style={{ fontSize: '13px', color: BRAND.gray, marginBottom: '16px' }}>Obtenla en console.anthropic.com</p>
+          <input
+            value={apiKey}
+            onChange={(e) => setApiKey(e.target.value)}
+            placeholder="sk-ant-..."
+            type="password"
+            style={{
+              width: '100%',
+              padding: '10px 12px',
+              border: `1.5px solid ${BRAND.border}`,
+              borderRadius: '8px',
+              fontSize: '13px',
+              outline: 'none',
+              boxSizing: 'border-box',
+              marginBottom: '12px',
+              fontFamily: 'monospace',
+            }}
+          />
+          <button
+            onClick={handleSaveKey}
+            style={{
+              width: '100%',
+              background: BRAND.blue,
+              color: 'white',
+              border: 'none',
+              borderRadius: '8px',
+              padding: '10px',
+              fontSize: '13px',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Guardar
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (selectedLead) {
+    const lead = selectedLead;
+    const days = daysSince(lead.created);
+    return (
+      <div style={{ background: BRAND.dark, color: 'white', minHeight: '100vh', padding: '20px' }}>
+        <div style={{ maxWidth: '500px', margin: '0 auto' }}>
+          <button
+            onClick={() => {
+              setSelectedLead(null);
+              setResult('');
+            }}
+            style={{
+              background: 'none',
+              border: '1px solid rgba(255,255,255,0.3)',
+              borderRadius: '8px',
+              padding: '5px 10px',
+              cursor: 'pointer',
+              color: 'white',
+              fontSize: '12px',
+              marginBottom: '16px',
+            }}
+          >
+            ← Volver
+          </button>
+
+          <h1 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '8px' }}>{lead.name}</h1>
+          <p style={{ fontSize: '13px', color: BRAND.gray, marginBottom: '16px' }}>{lead.phone}</p>
+
+          <div style={{ background: 'rgba(255,255,255,0.1)', padding: '12px', borderRadius: '8px', marginBottom: '16px' }}>
+            <h3 style={{ fontSize: '11px', color: BRAND.gray, marginTop: 0, marginBottom: '8px', textTransform: 'uppercase' }}>INFO</h3>
+            <p style={{ fontSize: '13px', margin: '4px 0' }}>🐶 {lead.dogs}</p>
+            <p style={{ fontSize: '13px', margin: '4px 0' }}>🗓 {lead.frequency}</p>
+            <p style={{ fontSize: '13px', margin: '4px 0' }}>⏱ {days} días sin convertir</p>
+          </div>
+
+          <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
+            <button
+              onClick={() => generateMessage(lead)}
+              disabled={loading}
+              style={{
+                flex: 1,
+                background: loading ? BRAND.gray : BRAND.blue,
+                color: 'white',
+                border: 'none',
+                borderRadius: '10px',
+                padding: '11px',
+                fontSize: '13px',
+                fontWeight: 600,
+                cursor: loading ? 'default' : 'pointer',
+              }}
+            >
+              {loading ? 'Generando...' : '💬 SMS'}
+            </button>
+            <button
+              onClick={() => generatePlan(lead)}
+              disabled={loading}
+              style={{
+                flex: 1,
+                background: loading ? BRAND.gray : BRAND.green,
+                color: 'white',
+                border: 'none',
+                borderRadius: '10px',
+                padding: '11px',
+                fontSize: '13px',
+                fontWeight: 600,
+                cursor: loading ? 'default' : 'pointer',
+              }}
+            >
+              {loading ? 'Generando...' : '📋 Plan'}
+            </button>
+          </div>
+
+          {result && (
+            <div style={{ background: 'rgba(255,255,255,0.1)', padding: '12px', borderRadius: '8px', marginBottom: '16px' }}>
+              <p style={{ whiteSpace: 'pre-wrap', fontSize: '13px', lineHeight: '1.5', margin: 0 }}>{result}</p>
+              <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
+                <button
+                  onClick={handleCopy}
+                  style={{
+                    flex: 1,
+                    background: copied ? BRAND.green : 'white',
+                    color: copied ? 'white' : BRAND.dark,
+                    border: 'none',
+                    borderRadius: '8px',
+                    padding: '8px',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {copied ? '✓ Copiado' : '📋 Copiar'}
+                </button>
+                <button
+                  onClick={() => {
+                    const p = lead.phone?.replace(/\D/g, '');
+                    window.open(`sms:${p}&body=${encodeURIComponent(result)}`, '_self');
+                  }}
+                  style={{
+                    flex: 1,
+                    background: BRAND.blue,
+                    color: 'white',
+                    border: 'none',
+                    borderRadius: '8px',
+                    padding: '8px',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  📱 Enviar SMS
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const filtered = LEADS.filter(
+    (l) =>
+      l.name.toLowerCase().includes(search.toLowerCase()) ||
+      l.phone.includes(search)
+  );
+
+  return (
+    <div style={{ background: BRAND.dark, color: 'white', minHeight: '100vh', padding: '20px' }}>
+      <div style={{ maxWidth: '600px', margin: '0 auto' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
+          <h1 style={{ fontSize: '20px', fontWeight: 600, margin: 0 }}>🐾 Clean Paws Squad</h1>
+          <button
+            onClick={() => setShowKeyInput(true)}
+            style={{
+              background: apiKey ? `${BRAND.green}30` : `${BRAND.orange}30`,
+              border: 'none',
+              borderRadius: '20px',
+              padding: '4px 10px',
+              color: apiKey ? BRAND.green : BRAND.orange,
+              fontSize: '11px',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            {apiKey ? '✓ API' : '⚠ API'}
+          </button>
+        </div>
+
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="🔍 Buscar..."
+          style={{
+            width: '100%',
+            padding: '9px 12px',
+            borderRadius: '8px',
+            border: 'none',
+            fontSize: '13px',
+            background: 'rgba(255,255,255,0.12)',
+            color: 'white',
+            outline: 'none',
+            boxSizing: 'border-box',
+            marginBottom: '16px',
+          }}
+        />
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          {filtered.map((lead) => (
+            <div
+              key={lead.id}
+              onClick={() => setSelectedLead(lead)}
+              style={{
+                background: 'white',
+                borderRadius: '12px',
+                padding: '12px',
+                cursor: 'pointer',
+                border: `1px solid ${BRAND.border}`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <div>
+                <p style={{ fontSize: '13px', fontWeight: 600, color: BRAND.dark, margin: '0 0 4px 0' }}>{lead.name}</p>
+                <p style={{ fontSize: '12px', color: BRAND.gray, margin: '0' }}>{lead.phone}</p>
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <p style={{ fontSize: '11px', color: BRAND.gray, margin: '0 0 4px 0' }}>⏱ {daysSince(lead.created)}d</p>
+                <p style={{ fontSize: '11px', fontWeight: 600, color: BRAND.blue, margin: 0 }}>{lead.stage}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
